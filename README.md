@@ -1,4 +1,38 @@
-# DroneNavReal
+# 🛩️ DroneNav RWP–ISB: drone path planning on real map data
+
+**Plan a drone route across Rawalpindi and Islamabad and watch A\* and Dijkstra race to find it.** The planner runs on the real OpenStreetMap road network, weighs elevation, and avoids no-fly zones over the airport and secure areas. Everything is drawn live in an SFML GUI.
+
+<p align="center">
+  <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B-17-3A86FF?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=0D1B2A">
+  &nbsp;
+  <img alt="SFML" src="https://img.shields.io/badge/GUI-SFML-8CC445?style=for-the-badge&logo=sfml&logoColor=white&labelColor=0D1B2A">
+  &nbsp;
+  <img alt="OpenStreetMap" src="https://img.shields.io/badge/data-OpenStreetMap-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white&labelColor=0D1B2A">
+  &nbsp;
+  <img alt="Algorithms" src="https://img.shields.io/badge/algorithms-A*%20%C2%B7%20Dijkstra-3A86FF?style=for-the-badge&labelColor=0D1B2A">
+  &nbsp;
+  <img alt="CMake" src="https://img.shields.io/badge/build-CMake-3A86FF?style=for-the-badge&logo=cmake&logoColor=white&labelColor=0D1B2A">
+</p>
+
+## ⚙️ Pipeline
+
+```mermaid
+flowchart LR
+  O[(rawalpindi.osm<br/>OpenStreetMap roads)] --> P[tinyxml2 parser]
+  P --> G[Weighted graph<br/>road type · elevation]
+  N[No-fly zones<br/>airport · cantonment · secure zone] --> G
+  G --> A[A* search<br/>haversine heuristic]
+  G --> D[Dijkstra]
+  A & D --> V[SFML GUI<br/>explored nodes · path · stats]
+```
+
+| | |
+|---|---|
+| 🗺️ **Real roads** | Parses OSM XML for the bounding box `33.55–33.80°N, 72.95–73.20°E` |
+| ⛰️ **Elevation-aware** | A terrain model from the Margalla Hills (~1100 m) down to the city (~500 m) adds climb cost |
+| 🚫 **No-fly zones** | Benazir Bhutto International Airport, Rawalpindi Cantonment and the Islamabad secure zone are routed around |
+| ⚖️ **Side-by-side comparison** | Nodes explored, cost, distance and run time for A\* vs Dijkstra on the same endpoints |
+| 🖱️ **Interactive** | Click to set start and end points, run either algorithm, and watch the exploration |
 
 ## What This Project Does
 
@@ -124,3 +158,9 @@ Dijkstra expands uniformly in all directions with no heuristic guidance. It guar
 | **Adjacency List** | Graph | Store edges per node — O(1) neighbor lookup |
 | **Hash Map** (`unordered_map`) | Graph, A\*, Dijkstra | O(1) average-case node lookup, distance tracking, parent tracking |
 | **Unordered Set** | A\*, Dijkstra | O(1) average-case visited-node membership checks |
+
+---
+
+## Team
+
+Built by [Muhammad Najam-ul-Hassan](https://github.com/MNajamulHassan), [Alrayyan Umar](https://github.com/Alrayyanumar56) and [Shaheer Muzaffar](https://github.com/shaheermuzaffar56).
